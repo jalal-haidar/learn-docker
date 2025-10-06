@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Challenge 1 - Docker Nginx Website</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        min-height: 100vh;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        text-align: center;
+      }
+      .header {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px;
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        margin-bottom: 30px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        font-size: 3em;
+        margin: 0 0 20px 0;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+      .challenge-info {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 25px;
+        border-radius: 10px;
+        margin: 20px 0;
+        text-align: left;
+      }
+      .success {
+        background: rgba(76, 175, 80, 0.3);
+        border-left: 5px solid #4caf50;
+        padding: 20px;
+        border-radius: 5px;
+        margin: 20px 0;
+      }
+      .docker-info {
+        background: rgba(33, 150, 243, 0.3);
+        border-left: 5px solid #2196f3;
+        padding: 20px;
+        border-radius: 5px;
+        margin: 20px 0;
+      }
+      code {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-family: "Courier New", monospace;
+      }
+      .footer {
+        margin-top: 40px;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Challenge 1 Complete!</h1>
+        <p>NGINX Docker Container Successfully Running</p>
+      </div>
+
+      <div class="success">
+        <h3>Success! All Requirements Met:</h3>
+        <ul>
+          <li>NGINX instance running in Docker</li>
+          <li>Container named "website"</li>
+          <li>Website accessible at http://localhost:8080</li>
+          <li>Container automatically removed when stopped</li>
+          <li>Volume mounted from $PWD/website to /usr/share/nginx/html</li>
+        </ul>
+      </div>
+
+      <div class="docker-info">
+        <h3>Docker Command Used:</h3>
+        <code
+          >docker run --name website -v $PWD/website:/usr/share/nginx/html -p
+          8080:80 --rm nginx</code
+        >
+      </div>
+
+      <div class="challenge-info">
+        <h3>Challenge Requirements:</h3>
+        <ul>
+          <li><strong>Start NGINX in Docker:</strong> Done</li>
+          <li><strong>Container name "website":</strong> Done</li>
+          <li><strong>Accessible at localhost:8080:</strong> Done</li>
+          <li><strong>Auto-remove when done:</strong> Done (--rm flag)</li>
+          <li>
+            <strong>Volume mount:</strong> Done ($PWD/website →
+            /usr/share/nginx/html)
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer">
+        <h3>What's Happening:</h3>
+        <p>
+          This HTML file is being served by NGINX running inside a Docker
+          container. The container is mounting your local
+          <code>website</code> directory to serve this content.
+        </p>
+        <p><strong>Time:</strong> <span id="datetime"></span></p>
+      </div>
+    </div>
+
+    <script>
+      // Display current date and time
+      document.getElementById("datetime").textContent =
+        new Date().toLocaleString();
+    </script>
+  </body>
+</html>
